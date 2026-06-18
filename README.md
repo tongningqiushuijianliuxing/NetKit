@@ -2,7 +2,54 @@
 
 企业级 Swift 网络层，基于 URLSession + Swift 6 严格并发。零第三方运行时依赖（宏编译期依赖 [swift-syntax](https://github.com/swiftlang/swift-syntax)）。
 
-**版本** `1.0.0` · **平台** iOS 15+ / macOS 12+ / tvOS 15+ / watchOS 8+ · **Swift** 6.0+
+**版本** `1.0.1` · **平台** iOS 15+ / macOS 12+ / tvOS 15+ / watchOS 8+ · **Swift** 6.0+ · **Xcode** 16.0+
+
+## 安装
+
+### 方式一：Xcode（推荐）
+
+1. 菜单 **File → Add Package Dependencies…**
+2. 搜索框粘贴仓库地址：
+
+   ```
+   https://github.com/tongningqiushuijianliuxing/NetKit.git
+   ```
+
+3. **Dependency Rule** 选 `Up to Next Major Version`，填 `1.0.1`
+4. 勾选你的 App Target，点 **Add Package**
+
+### 方式二：Package.swift
+
+```swift
+// swift-tools-version: 6.0
+import PackageDescription
+
+let package = Package(
+    name: "YourApp",
+    platforms: [.iOS(.v15), .macOS(.v12)],
+    dependencies: [
+        .package(url: "https://github.com/tongningqiushuijianliuxing/NetKit.git", from: "1.0.1"),
+    ],
+    targets: [
+        .target(
+            name: "YourApp",
+            dependencies: [
+                .product(name: "NetKit", package: "NetKit"),
+            ]
+        ),
+    ]
+)
+```
+
+### 方式三：命令行验证
+
+```bash
+git clone https://github.com/tongningqiushuijianliuxing/NetKit.git
+cd NetKit
+swift test
+```
+
+> **环境要求**：`@Endpoint` 等宏需要 **Xcode 16+ / Swift 6**。SPM 会自动编译 `NetKitMacros` 编译器插件，无需额外配置。
 
 ## 特性
 
@@ -21,21 +68,7 @@
 
 ## 快速开始
 
-### 1. 添加依赖
-
-```swift
-// Package.swift
-dependencies: [
-    .package(url: "https://github.com/tongningqiushuijianliuxing/NetKit.git", from: "1.0.0"),
-],
-targets: [
-    .target(name: "YourApp", dependencies: ["NetKit"]),
-]
-```
-
-> **注意**：`@Endpoint` 等宏需要 Xcode 16+ / Swift 6 工具链。SPM 命令行构建会自动编译 `NetKitMacros` 插件。
-
-### 2. 声明 API
+### 1. 声明 API
 
 ```swift
 import NetKit
@@ -56,7 +89,7 @@ struct CreateOrder: Sendable {
 }
 ```
 
-### 3. 组装 Client
+### 2. 组装 Client
 
 ```swift
 let store = KeychainTokenStore()
@@ -91,7 +124,7 @@ let monitor = NetworkMonitor(startOnInit: true)
 _ = client.bindNetworkMonitor(monitor)
 ```
 
-### 4. 发请求
+### 3. 发请求
 
 ```swift
 // await 风格

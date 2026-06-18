@@ -1,4 +1,4 @@
-// swift-tools-version: 6.3
+// swift-tools-version: 6.0
 import PackageDescription
 import CompilerPluginSupport
 
@@ -11,7 +11,11 @@ let package = Package(
         .watchOS(.v8),
     ],
     products: [
-        .library(name: "NetKit", targets: ["NetKit"]),
+        // 对外唯一产品：import NetKit 即可使用运行时 API + @Endpoint 等宏
+        .library(
+            name: "NetKit",
+            targets: ["NetKit"]
+        ),
     ],
     dependencies: [
         .package(url: "https://github.com/swiftlang/swift-syntax.git", from: "600.0.0"),
